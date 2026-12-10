@@ -1,15 +1,15 @@
-// This preview operates entirely in the browser using fictional profiles.
+// The public build supplies display names from the application's default roster.
 const demoState = {
   agents: [
-    { id: 'nara', name: 'Nara', role: 'Manajer proyek', appearance: 'standard', uniform: 'navy',
+    { id: 'a0', role: 'Manajer proyek', appearance: 'standard', uniform: 'navy',
       focus: 'Menyusun rencana kerja dan memantau prioritas tim.' },
-    { id: 'dimas', name: 'Dimas', role: 'Arsitek perangkat lunak', appearance: 'glasses', uniform: 'navy',
+    { id: 'a1', role: 'Arsitek perangkat lunak', appearance: 'glasses', uniform: 'navy',
       focus: 'Memetakan alur layanan dan hubungan antarkomponen.' },
-    { id: 'suri', name: 'Suri', role: 'Desainer UI/UX', appearance: 'hijab', uniform: 'royal',
+    { id: 'a2', role: 'Desainer UI/UX', appearance: 'hijab', uniform: 'royal',
       focus: 'Menyederhanakan alur pengguna dan meninjau keterbacaan.' },
-    { id: 'kirana', name: 'Kirana', role: 'Pengembang frontend', appearance: 'standard', uniform: 'royal',
+    { id: 'a3', role: 'Pengembang frontend', appearance: 'standard', uniform: 'royal',
       focus: 'Menerapkan antarmuka yang responsif dan dapat diakses.' },
-  ],
+  ].map(agent => ({ ...agent, name: demoNames[agent.id] })),
   tasks: [],
 };
 

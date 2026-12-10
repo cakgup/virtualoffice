@@ -4,10 +4,10 @@ Python 3.10+; no third-party Python or Node dependencies. Run `python3 server.py
 
 ## Demo statis untuk GitHub Pages
 
-Demo menggunakan profil fiktif dan hanya menampilkan kantor, aktivitas pegawai, serta editor meja yang menyimpan posisi di browser. Tugas, Ollama, dan database tersedia di aplikasi Python lokal.
+Nama pegawai di demo diambil dari daftar bawaan aplikasi setiap kali demo dibangun. Demo menampilkan kantor, aktivitas pegawai, serta editor meja yang menyimpan posisi di browser. Tugas, Ollama, dan database tersedia di aplikasi Python lokal.
 
-- Pratinjau tanpa Python backend: jalankan `python -m http.server 8766 --bind 127.0.0.1 --directory web` dan buka `http://127.0.0.1:8766/demo.html`.
-- Paket publik dibuat dengan `python tools/build_pages.py`. Paket berisi demo, JavaScript, CSS, dan sprite, dengan path relatif agar berjalan di subpath repositori.
+- Buat paket publik dengan `python tools/build_pages.py`. Paket berisi demo, nama pegawai bawaan, JavaScript, CSS, dan sprite, dengan path relatif agar berjalan di subpath repositori.
+- Pratinjau: jalankan `python -m http.server 8766 --bind 127.0.0.1 --directory _site` dan buka `http://127.0.0.1:8766/`.
 - Untuk menerbitkan, pilih **Settings → Pages → Source → GitHub Actions** di repositori lalu jalankan workflow **Deploy Virtual Office demo** secara manual.
 
 ## Optional OpenCode execution (experimental)

@@ -1,11 +1,13 @@
 """Package the static demo and its public assets for GitHub Pages."""
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 
 
-WEB = Path(__file__).resolve().parents[1] / "web"
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
 PUBLIC_FILES = (
     "demo.js", "style.css", "navigation.js", "isometric.js", "layout.js",
     "sprites.js", "theme.js", "editor.js", "office.js",
@@ -18,6 +20,11 @@ def build(output):
     shutil.copyfile(WEB / "demo.html", output / "index.html")
     for filename in PUBLIC_FILES:
         shutil.copyfile(WEB / filename, output / filename)
+    seed = json.loads((ROOT / "agentworks" / "seed.json").read_text(encoding="utf-8"))
+    names = {agent["id"]: agent["name"] for agent in seed}
+    (output / "demo-names.js").write_text(
+        f"const demoNames = {json.dumps(names)};\n", encoding="utf-8"
+    )
     assets = output / "assets"
     assets.mkdir()
     for appearance in ("standard", "glasses", "hijab"):
