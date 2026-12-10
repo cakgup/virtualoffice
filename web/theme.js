@@ -83,7 +83,7 @@ const OfficeTheme=(()=>{
  if(!demo&&logo.complete&&logo.naturalWidth)c.drawImage(logo,20,8,50,47);
  const headingX=demo?24:84;
  c.fillStyle='#fff';c.font='600 22px system-ui';c.textAlign='left';
- c.fillText(demo?'AGENTWORKS · KANTOR VIRTUAL':'KEMENTERIAN KEUANGAN',headingX,30);
+ c.fillText(demo?'KEMENKEU · KANTOR VIRTUAL':'KEMENTERIAN KEUANGAN',headingX,30);
  c.font='12px system-ui';c.fillStyle='#bacfe8';
  c.fillText(demo?'Demo animasi kantor':'AgentWorks / Kantor Virtual • Prototipe nonresmi',headingX,49);}
  function base(c){

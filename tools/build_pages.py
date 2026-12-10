@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 PUBLIC_FILES = (
-    "demo.js", "style.css", "navigation.js", "isometric.js", "layout.js",
+    "demo.js", "demo-tasks.js", "style.css", "navigation.js", "isometric.js", "layout.js",
     "sprites.js", "theme.js", "editor.js", "office.js",
 )
 

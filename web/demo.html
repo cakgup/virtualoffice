@@ -3,17 +3,50 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgentWorks — Demo Kantor Virtual</title>
+  <title>Kemenkeu — Demo Kantor Virtual</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body data-mode="demo">
   <header>
     <div>
-      <small>DEMO VISUAL</small>
-      <h1>AgentWorks <span class="brand-sub">Kantor Virtual</span></h1>
+      <small>DEMO NONRESMI</small>
+      <h1>Kemenkeu <span class="brand-sub">Kantor Virtual</span></h1>
     </div>
   </header>
   <main class="layout">
+    <div class="task-workspace">
+      <section class="panel composer" aria-labelledby="composerTitle">
+        <div class="row">
+          <h2 id="composerTitle">Beri tugas</h2>
+          <span class="status">Mode simulasi</span>
+        </div>
+        <p id="runtimeHelp" class="muted">Simulasi menguji alur penugasan tanpa menjalankan AI. Tugas tersimpan di sesi tab ini.</p>
+        <form id="quickTask">
+          <fieldset id="taskFields" disabled>
+            <label for="taskAgent">Pegawai</label>
+            <select id="taskAgent" name="agent" required aria-describedby="agentHint"></select>
+            <p id="agentHint" class="muted field-hint"></p>
+            <label for="taskPrompt">Pertanyaan atau instruksi</label>
+            <textarea id="taskPrompt" name="prompt" rows="3" required maxlength="12000"
+              placeholder="Misalnya, susun rencana kerja mingguan."></textarea>
+            <details class="optional-title">
+              <summary>Judul opsional</summary>
+              <input name="title" aria-label="Judul tugas" maxlength="160">
+            </details>
+            <div class="composer-actions">
+              <button id="startTask" class="primary" type="submit" value="start">Mulai simulasi</button>
+              <button type="submit" value="queue">Simpan ke antrean</button>
+            </div>
+          </fieldset>
+          <p id="taskFeedback" class="field-hint" role="status"></p>
+        </form>
+      </section>
+      <section class="panel task-board" aria-labelledby="boardTitle">
+        <h2 id="boardTitle">Papan tugas</h2>
+        <div id="demoTaskList"></div>
+        <p id="boardFeedback" class="field-hint" role="status" tabindex="-1"></p>
+      </section>
+    </div>
     <section class="panel" aria-labelledby="officeTitle">
       <h2 id="officeTitle">Jelajahi kantor virtual</h2>
       <p class="muted scene-note">Pilih avatar untuk melihat profil contoh. Pegawai dan aktivitas di sini disimulasikan.</p>
@@ -52,6 +85,7 @@
   <script src="./editor.js" defer></script>
   <script src="./office.js" defer></script>
   <script src="./demo-names.js" defer></script>
+  <script src="./demo-tasks.js" defer></script>
   <script src="./demo.js" defer></script>
 </body>
 </html>
