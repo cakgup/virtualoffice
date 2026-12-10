@@ -6,7 +6,7 @@ Python 3.10+; no third-party Python or Node dependencies. Run `python3 server.py
 
 Nama pegawai di demo diambil dari daftar bawaan aplikasi setiap kali demo dibangun. Demo menampilkan kantor, aktivitas pegawai, serta editor meja yang menyimpan posisi di browser. Formulir **Beri tugas** memakai kolom pegawai, pertanyaan atau instruksi, dan judul opsional seperti versi lokal. Tugas demo disimpan di sesi tab dan dapat disimulasikan sampai persetujuan. Eksekusi Ollama dan database tetap menggunakan aplikasi Python lokal.
 
-- Buat paket publik dengan `python tools/build_pages.py`. Paket berisi demo, nama pegawai bawaan, JavaScript, CSS, dan sprite, dengan path relatif agar berjalan di subpath repositori.
+- Buat paket publik dengan `python tools/build_pages.py`. Paket berisi demo, nama pegawai bawaan, JavaScript, CSS, logo Kemenkeu, dan sprite, dengan path relatif agar berjalan di subpath repositori.
 - Pratinjau: jalankan `python -m http.server 8766 --bind 127.0.0.1 --directory _site` dan buka `http://127.0.0.1:8766/`.
 - Untuk menerbitkan, pilih **Settings → Pages → Source → GitHub Actions** di repositori lalu jalankan workflow **Deploy Virtual Office demo** secara manual.
 

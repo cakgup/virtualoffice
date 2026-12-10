@@ -11,6 +11,8 @@ body{background:#edf2f7;color:#183354}header{background:#102b55;color:#fff;borde
 .skill-chip[data-installed=true] small{color:inherit}
 #fields select:disabled{opacity:.65}
 .panel-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.demo-brand{display:flex;align-items:center;gap:14px}
+.demo-brand img{flex:none;object-fit:contain}
 #taskArchive{margin-top:12px}
 #restoreBoard{margin-top:8px}
 .archived-tasks{margin:8px 0 0;padding-left:20px;overflow-wrap:anywhere}

@@ -1,5 +1,4 @@
 data/
 __pycache__/
 *.pyc
-/web/assets/kemenkeu.png
 /_site/

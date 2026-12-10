@@ -4,7 +4,7 @@ const OfficeTheme=(()=>{
  const demo=document.body.dataset.mode==='demo';
  let baseLayer;
  logo.addEventListener('load',()=>{baseLayer=undefined});
- if(!demo)logo.src='./assets/kemenkeu.png';
+ logo.src='./assets/kemenkeu.png';
  const wood=['#dec3a1','#a9825d','#bc9877'],white=['#f9fafb','#c6d0db','#aab9c8'],blue=['#355c92','#203c69','#142b50'],chair=['#778b9e','#47596d','#38495a'];
  const chess={...OfficeLayout.chessTable, height:19, square:6, inset:6};
  const {tvArea,tvStand,tvSeats,prayerArea,prayerMats,singingArea,singingSeat,speakers}=OfficeLayout;
@@ -80,8 +80,9 @@ const OfficeTheme=(()=>{
  for(const seat of OfficeLayout.chessSeats)box(c,seat.x-11,seat.y-8,22,16,0,8,chair);
  // Header is fixed UI, not part of projected world.
  c.fillStyle='#102b55';c.fillRect(0,0,Iso.W,66);c.fillStyle='#d8ac45';c.fillRect(0,64,Iso.W,2);
- if(!demo&&logo.complete&&logo.naturalWidth)c.drawImage(logo,20,8,50,47);
- const headingX=demo?24:84;
+ const hasLogo=logo.complete&&logo.naturalWidth>0;
+ if(hasLogo)c.drawImage(logo,20,8,50,47);
+ const headingX=hasLogo?84:24;
  c.fillStyle='#fff';c.font='600 22px system-ui';c.textAlign='left';
  c.fillText(demo?'KEMENKEU · KANTOR VIRTUAL':'KEMENTERIAN KEUANGAN',headingX,30);
  c.font='12px system-ui';c.fillStyle='#bacfe8';

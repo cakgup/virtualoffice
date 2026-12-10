@@ -27,6 +27,7 @@ def build(output):
     )
     assets = output / "assets"
     assets.mkdir()
+    shutil.copyfile(WEB / "assets" / "kemenkeu.png", assets / "kemenkeu.png")
     for appearance in ("standard", "glasses", "hijab"):
         for uniform in ("navy", "royal"):
             filename = f"sprite-{appearance}-{uniform}.png"
