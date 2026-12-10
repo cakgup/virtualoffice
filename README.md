@@ -18,47 +18,6 @@ Choose OpenCode on a queued task and confirm. The CLI runs in a temporary direct
 
 **Security boundary:** the temporary directory is NOT a sandbox. OpenCode inherits your local CLI configuration, tools, credentials and OS permissions. A prompt requesting text-only work is not an enforceable permission policy. Enable real execution only on a trusted machine/account, using trusted skills and non-sensitive tasks, after reviewing OpenCode permissions and plugins. Provider charges and external data transfer are possible. Use an isolated OS account/container for stronger containment. Do not expose the server over a network. No production authentication, cancellation, or multi-process isolation. Stopping the server may leave a CLI process running: inspect before retrying. Task outputs are stored locally and may contain sensitive information. Do not share the data directory indiscriminately.
 
-## Test
-`python3 -m unittest discover -s tests -v`
-`node --check web/app.js` (optional Node installed)
-
-Runtime availability means the executable was found and explicitly enabled. Authentication is checked by OpenCode when a run starts. Polling is every 2.5 seconds when controls are not focused. No autonomous delegation yet.
-
-CLI reference: https://opencode.ai/docs/cli/commands
-
-## v0.3 — Living Office
-
-Start as before with `python3 server.py`, then visit http://127.0.0.1:8765.
-The canvas renders animated walking, seated work, reading, review-room visits and coffee breaks. Task states come from the backend; leisure actions and the office clock are decorative simulations. Select an employee on the map or via the roster. Pause and speed controls affect visuals only. Reduced-motion preference pauses the animation by default. Ten desks are available; additional employees share desk slots. Routing is waypoint-based, not collision-aware; characters can overlap. OpenCode integration remains experimental and unchanged.
-
-## v0.4 — Social Office
-Grid A* navigation around furniture, local collision avoidance, simulated conversations and group meetings, optional night lighting. Use Simulasi rapat to trigger a gathering of idle employees. Meetings stop when a participant receives a task. Speech bubbles are scripted, not LLM messages. Navigation can still stall in crowded areas; avoidance is best-effort, not a physical collision guarantee. Shared meeting/desk slots remain limited. Backend and navigation tests passed; browser end-to-end not verified. OpenCode execution remains experimental and unchanged.
-
-## v0.5 — Kemenkeu Edition
-- Tema biru dongker, emas, lantai keramik, meja kayu-putih, partisi kaca, lounge dan ruang rapat.
-- Edit profil untuk memilih penampilan standar, kacamata, hijab biru, serta warna seragam navy/royal. Pilihan disimpan di SQLite.
-- Logo resmi: simpan PNG dari https://www.kemenkeu.go.id/profile/arti-logo sebagai `web/assets/kemenkeu.png`. Unduhan gagal pada lingkungan pengembangan; fallback berupa monogram KK, bukan logo resmi.
-- Desain menggunakan Canvas 2D top-down, bukan gambar isometrik statis. Aktivitas sosial masih simulasi. Tidak ada editor tata letak pada versi ini.
-- Prototipe lokal, bukan aplikasi resmi Kementerian Keuangan. Jangan gunakan data kedinasan sensitif atau publikasikan sebagai layanan resmi tanpa persetujuan.
-
-## v0.6 — Isometric Kemenkeu Edition
-
-Run `python3 server.py` (Windows: `py server.py`) and open http://127.0.0.1:8765. No extra runtime dependency. A supplied Kemenkeu logo can be placed at `web/assets/kemenkeu.png` for the local preview. This is a non-official prototype.
-
-- `web/isometric.js`: world-to-screen projection and prism/tile drawing.
-- `web/theme.js`: tiled floor, walls, furniture and render queue.
-- `web/sprites.js`: directional frame selection; six atlases, each 4 columns × 24 rows (six actions, four directions, four frames). Original procedural pixel art, not the photorealistic concept reference.
-- `web/office.js`: existing activity state machine and A* world-space navigation; projected selection and shared actor/furniture depth queue.
-- `tools/generate_sprites.py`: optional asset regeneration (requires Pillow, not required to run).
-
-Tests: `python -m unittest discover -s tests`, `node tests/test_navigation.cjs`, `node tests/test_isometric.cjs`. HTTP state and new asset endpoints returned 200. Chromium visual test blocked by environment policy (ERR_BLOCKED_BY_ADMINISTRATOR); no verified screenshot. Depth sorting uses an approximate footprint ordering; complex overlaps and collision avoidance are not guaranteed. Directional poses are stylized; idle social activity remains simulated. OpenCode real execution remains untested. Existing database not bundled; back up your v0.5 data before transferring `data/office.sqlite3` while both servers are stopped.
-
-## v0.7 — Visual polish & desk layout editor
-- Additional procedural sprite details, desk accessories, tile highlights and nighttime monitor glow.
-- Click **Edit tata ruang**, choose a desk, then click a free floor location in the work area. Changes update furniture and navigation obstacles, and are stored in browser localStorage. Reset restores the default layout. Layout is per browser, not included in database exports. Ten desk slots; room boundaries and other furniture remain fixed.
-- Visual activities remain simulations; no changes to OpenCode runtime or task lifecycle. Logo remains the supplied asset. Browser visual fidelity and end-to-end interactions need manual verification; this is not an official Kemenkeu application.
-- Layout tests: `node tests/test_layout.cjs`.
-
 ## Skill lokal dan Hermes
 
 - Di profil pegawai, buka **Edit profil → Tambahkan skill lokal**, pilih skill, lalu simpan. Profil menandai setiap nama sebagai **Tersedia lokal** atau **Belum ditemukan**. Nama lama tetap tersimpan.
