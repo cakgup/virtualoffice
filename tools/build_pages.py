@@ -1,0 +1,32 @@
+"""Package the static demo and its public assets for GitHub Pages."""
+
+import argparse
+import shutil
+from pathlib import Path
+
+
+WEB = Path(__file__).resolve().parents[1] / "web"
+PUBLIC_FILES = (
+    "demo.js", "style.css", "navigation.js", "isometric.js", "layout.js",
+    "sprites.js", "theme.js", "editor.js", "office.js",
+)
+
+
+def build(output):
+    # A fresh target prevents unrelated files from entering the deployment.
+    output.mkdir(parents=True)
+    shutil.copyfile(WEB / "demo.html", output / "index.html")
+    for filename in PUBLIC_FILES:
+        shutil.copyfile(WEB / filename, output / filename)
+    assets = output / "assets"
+    assets.mkdir()
+    for appearance in ("standard", "glasses", "hijab"):
+        for uniform in ("navy", "royal"):
+            filename = f"sprite-{appearance}-{uniform}.png"
+            shutil.copyfile(WEB / "assets" / filename, assets / filename)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=Path("_site"), help="new output directory")
+    build(parser.parse_args().output)

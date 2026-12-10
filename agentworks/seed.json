@@ -1,0 +1,58 @@
+[
+  {
+    "id": "a0",
+    "name": "Fatih",
+    "role": "Project Manager",
+    "skills": [
+      "planning",
+      "delegation"
+    ],
+    "color": "#8566b5",
+    "runtime": "opencode",
+    "model": "",
+    "appearance": "standard",
+    "uniform": "navy"
+  },
+  {
+    "id": "a1",
+    "name": "Syafiq",
+    "role": "Software Architect",
+    "skills": [
+      "architecture-patterns",
+      "improve-codebase-architecture"
+    ],
+    "color": "#527bb6",
+    "runtime": "opencode",
+    "model": "",
+    "appearance": "glasses",
+    "uniform": "navy"
+  },
+  {
+    "id": "a2",
+    "name": "Alifah",
+    "role": "UI/UX Designer",
+    "skills": [
+      "ui-ux-pro-max",
+      "accessibility"
+    ],
+    "color": "#b96e91",
+    "runtime": "opencode",
+    "model": "",
+    "appearance": "hijab",
+    "uniform": "navy"
+  },
+  {
+    "id": "a3",
+    "name": "Fatiyyah",
+    "role": "Frontend Engineer",
+    "skills": [
+      "component-architecture",
+      "typescript"
+    ],
+    "color": "#4c9ea7",
+    "runtime": "opencode",
+    "model": "",
+    "appearance": "standard",
+    "uniform": "navy"
+  }
+]

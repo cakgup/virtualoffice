@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentWorks — Demo Kantor Virtual</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-mode="demo">
+  <header>
+    <div>
+      <small>DEMO VISUAL</small>
+      <h1>AgentWorks <span class="brand-sub">Kantor Virtual</span></h1>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="panel" aria-labelledby="officeTitle">
+      <h2 id="officeTitle">Jelajahi kantor virtual</h2>
+      <p class="muted scene-note">Pilih avatar untuk melihat profil contoh. Pegawai dan aktivitas di sini disimulasikan.</p>
+      <div class="scene-toolbar">
+        <button id="pauseScene">Jeda animasi</button>
+        <label>Kecepatan <select id="sceneSpeed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <button id="meetingNow">Simulasi rapat</button>
+        <button id="chessNow">Simulasi catur</button>
+        <label><input type="checkbox" id="lighting" checked> Siklus malam</label>
+        <button id="editLayout">Edit tata ruang</button>
+        <span id="sceneClock">08:30</span>
+      </div>
+      <div id="layoutPanel" hidden>
+        <label>Meja <select id="deskChoice"></select></label>
+        <button id="resetLayout">Reset tata ruang</button>
+        <p id="layoutMessage" role="status">Pilih meja lalu klik lantai area kerja untuk memindahkannya.</p>
+      </div>
+      <div class="office live-office"><canvas id="officeCanvas" aria-label="Kantor virtual animasi"></canvas></div>
+      <p id="socialStatus" class="muted scene-note" aria-live="polite">Aktivitas kantor</p>
+      <div id="officeRoster" class="roster" aria-label="Pilih pegawai"></div>
+    </section>
+    <aside>
+      <section class="panel" id="profile" aria-labelledby="demoProfileName">
+        <p class="muted">Profil contoh</p>
+        <h2 id="demoProfileName">Nara</h2>
+        <p id="demoProfileRole">Manajer proyek</p>
+        <p id="demoProfileFocus" class="muted section"></p>
+      </section>
+    </aside>
+  </main>
+  <script src="./navigation.js" defer></script>
+  <script src="./isometric.js" defer></script>
+  <script src="./layout.js" defer></script>
+  <script src="./sprites.js" defer></script>
+  <script src="./theme.js" defer></script>
+  <script src="./editor.js" defer></script>
+  <script src="./office.js" defer></script>
+  <script src="./demo.js" defer></script>
+</body>
+</html>

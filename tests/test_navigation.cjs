@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict');const {route}=require('../web/navigation.js');
+const obstacle={x:100,y:100,w:100,h:100};const p=route({x:50,y:150},{x:250,y:150},[obstacle]);assert(p.length>20);assert.deepEqual(p.at(-1),{x:250,y:150});assert(p.every(q=>!(q.x>=100&&q.x<=200&&q.y>=100&&q.y<=200)));assert.deepEqual(route({x:50,y:150},{x:250,y:150},[{x:100,y:50,w:100,h:500}]),[]);console.log('Navigation tests passed');
